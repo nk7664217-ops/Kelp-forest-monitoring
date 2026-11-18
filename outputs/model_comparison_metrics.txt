@@ -1,0 +1,28 @@
+================================================================================
+SCIENTIFIC BENCHMARK REPORT: ORIGINAL MODEL VS CONSENSUS MODEL
+================================================================================
+Test Dataset: 13 strictly held-out satellite scenes
+Ground Truth Standard: Zooniverse Floating Forests Consensus Annotations (T >= 4)
+
+1. SUMMARY COMPARISON TABLE (Evaluated against Consensus Ground Truth):
+--------------------------------------------------------------------------------
+Metric                          | Original Model (T=0.27) | Consensus Model (T=0.37) | Difference
+--------------------------------------------------------------------------------
+Mean Dice Score                 | 0.2456                  | 0.4522                   | +0.2066
+Mean IoU (Jaccard Index)        | 0.1616                  | 0.3227                   | +0.1611
+Mean Precision                  | 0.2274                  | 0.4887                   | +0.2612
+Mean Recall                     | 0.5274                  | 0.6784                   | +0.1510
+False Positive Rate (FPR)       | 0.146686                | 0.014391                 | -0.132295
+False Negative Rate (FNR)       | 0.472614                | 0.321602                 | -0.151012
+Mean Abs Extent Error (px)      | 9547.6                  | 999.2                    | -8548.5
+Aggregate Extent Error (%)      | 835.17                % | 58.64                  % | -776.52%
+--------------------------------------------------------------------------------
+
+2. AT DEFAULT THRESHOLD (0.50):
+Original Model (0.50):   Dice = 0.2104 | IoU = 0.1451 | Prec = 0.4395 | Rec = 0.3073
+Consensus Model (0.50):  Dice = 0.4832 | IoU = 0.3518 | Prec = 0.5680 | Rec = 0.6043
+
+3. SCIENTIFIC TAKEAWAY:
+- Consensus Model trained on high-confidence annotations (T >= 4) with 23 degraded scenes removed.
+- Optimal validation decision threshold for Consensus Model: 0.37.
+- Check whether annotation noise reduction improved spatial precision or reduced false positives.
