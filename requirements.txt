@@ -1,0 +1,13 @@
+# Requirements for Kelp Forest Extent Monitoring
+
+numpy
+pandas
+matplotlib
+pillow
+rasterio
+opencv-python
+streamlit
+plotly
+torch
+torchvision
+geopandas
